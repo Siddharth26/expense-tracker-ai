@@ -1,16 +1,18 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, PlusCircle, Loader2 } from 'lucide-react';
+import { ArrowRight, PlusCircle, Loader2, Download } from 'lucide-react';
 import { useExpenses } from '@/context/ExpenseContext';
 import { calculateSummary, formatCurrency, formatDate, CATEGORY_ICONS } from '@/lib/utils';
 import SummaryCards from '@/components/SummaryCards';
 import SpendingChart from '@/components/SpendingChart';
 import CategoryBadge from '@/components/CategoryBadge';
+import ExportModal from '@/components/ExportModal';
 
 export default function DashboardPage() {
   const { expenses, isLoading } = useExpenses();
+  const [exportOpen, setExportOpen] = useState(false);
 
   const summary = useMemo(() => calculateSummary(expenses), [expenses]);
   const recentExpenses = expenses.slice(0, 8);
@@ -38,13 +40,22 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-bold text-gray-900">{greeting()}! 👋</h1>
           <p className="text-sm text-gray-500 mt-0.5">Here&apos;s your financial overview</p>
         </div>
-        <Link
-          href="/add"
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-xl hover:bg-indigo-700 transition-colors shadow-sm self-start sm:self-auto"
-        >
-          <PlusCircle className="w-4 h-4" />
-          Add Expense
-        </Link>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            onClick={() => setExportOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-gray-700 text-sm font-medium rounded-xl hover:bg-gray-50 transition-colors shadow-sm border border-gray-200"
+          >
+            <Download className="w-4 h-4" />
+            Export Data
+          </button>
+          <Link
+            href="/add"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-xl hover:bg-indigo-700 transition-colors shadow-sm"
+          >
+            <PlusCircle className="w-4 h-4" />
+            Add Expense
+          </Link>
+        </div>
       </div>
 
       {/* Summary Cards */}
@@ -108,6 +119,12 @@ export default function DashboardPage() {
           </div>
         )}
       </div>
+
+      <ExportModal
+        isOpen={exportOpen}
+        expenses={expenses}
+        onClose={() => setExportOpen(false)}
+      />
     </div>
   );
 }
