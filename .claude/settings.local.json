@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --yes 2>&1 | tail -20)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias \"@/*\" --yes --force 2>&1 | tail -30)",
+      "Bash(cp -r /tmp/expense-tracker-ai/. /Users/siddharthchoudhary/expense-tracker-ai/ && ls /Users/siddharthchoudhary/expense-tracker-ai)",
+      "Bash(npm install recharts date-fns lucide-react 2>&1 | tail -10)",
+      "Bash(npm run build 2>&1 | head -80)",
+      "Bash(rm -rf /Users/siddharthchoudhary/expense-tracker-ai/node_modules && npm install 2>&1 | tail -10)",
+      "Bash(npm run build 2>&1)",
+      "Bash(open http://localhost:3000)"
+    ]
+  }
+}

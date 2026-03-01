@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --font-geist: 'Geist', sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist);
+}
+
+body {
+  background-color: #F9FAFB;
+  color: #111827;
+}
+
+/* Remove number input spinners */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Modal entrance animation */
+@keyframes et-modal-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.et-modal-in {
+  animation: et-modal-in 180ms ease-out both;
+}
+
+/* Toast entrance animation */
+@keyframes et-toast-in {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.et-toast-in {
+  animation: et-toast-in 280ms ease-out both;
+}
